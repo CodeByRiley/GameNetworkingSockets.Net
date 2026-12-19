@@ -7,11 +7,16 @@ namespace Valve.Sockets;
 /// Payload of the <c>SteamNetConnectionStatusChanged</c> callback. Maps to
 /// <c>SteamNetConnectionStatusChangedCallback_t</c>.
 /// </summary>
-[StructLayout(LayoutKind.Sequential, Pack = 4)]
+[StructLayout(LayoutKind.Explicit, Size = 712)]
 public struct StatusInfo
 {
+    [FieldOffset(0)]
     public uint connection;
+
+    [FieldOffset(8)]
     public ConnectionInfo connectionInfo;
+
+    [FieldOffset(704)]
     public ConnectionState oldState;
 }
 
